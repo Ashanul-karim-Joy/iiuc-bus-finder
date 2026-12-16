@@ -1,0 +1,175 @@
+/* Soft sage and teal colours, easy on the eyes */
+:root {
+  --bg: #f3f7f5;
+  --surface: #ffffff;
+  --primary: #2f6b66;
+  --primary-dark: #24544f;
+  --soft: #e2efea;
+  --text: #223432;
+  --muted: #556a67;
+  --border: #d5e4df;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 0.6rem; }
+h2 { font-size: 1.1rem; line-height: 1.3; }
+
+.navbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+.navbar-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand { font-weight: 700; color: var(--primary); }
+nav { display: flex; gap: 0.25rem; }
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+nav a:hover { background: var(--soft); }
+nav a.active { background: var(--primary); color: #fff; }
+
+.container { width: 100%; max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem; flex: 1; }
+
+.hero {
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 1.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.hero p { max-width: 34rem; margin-bottom: 1rem; }
+
+.button {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+}
+.button:hover { background: var(--primary-dark); }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.panel .button { margin-top: 1rem; }
+
+.search {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+a:focus-visible, button:focus-visible, .search:focus-visible {
+  outline: 3px solid #7fb5a8;
+  outline-offset: 2px;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.chip {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  cursor: pointer;
+}
+.chip.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.count { color: var(--muted); margin-bottom: 0.75rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.9rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+.tag {
+  display: inline-block;
+  background: var(--soft);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.25rem;
+}
+
+.times { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.muted { color: var(--muted); font-size: 0.92rem; }
+
+.return-list { list-style: none; }
+.return-list li { border-top: 1px solid var(--border); padding: 0.6rem 0; }
+.return-list { margin-top: 0.6rem; }
+
+.route { list-style: none; margin-top: 0.5rem; }
+.route li {
+  position: relative;
+  padding: 0 0 0.9rem 1.5rem;
+}
+.route li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.route li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1.1rem;
+  bottom: -0.3rem;
+  width: 2px;
+  background: var(--border);
+}
+
+.footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+}
+.panel p + h2 { margin-top: 1rem; }
